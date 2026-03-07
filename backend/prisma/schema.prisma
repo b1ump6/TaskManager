@@ -30,7 +30,7 @@ model Task {
   title       String
   description String?
   status      String
-  project     Project  @relation(fields: [project_id], references: [id])
+  project     Project  @relation(fields: [project_id], references: [id], onDelete: Cascade)
   project_id  Int
   assignee    User?    @relation(fields: [assignee_id], references: [id])
   assignee_id Int?
