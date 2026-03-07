@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  login         String
+  email         String    @unique
+  password_hash String
+  name          String
+  projects      Project[]
+  tasks         Task[]
+}
+
+model Project {
+  id          Int    @id @default(autoincrement())
+  title       String
+  description String
+  members     User[]
+  tasks       Task[]
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  status      String
+  project     Project  @relation(fields: [project_id], references: [id])
+  project_id  Int
+  assignee    User?    @relation(fields: [assignee_id], references: [id])
+  assignee_id Int?
+  deadline    DateTime @default(now())
+}
