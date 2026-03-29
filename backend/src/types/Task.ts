@@ -14,4 +14,4 @@ export interface Task {
 
 export type TaskWithRelations = Task & {project: Project | null, assignee: User | null}
 
-export type CreateTask = Omit<Task, 'id' | 'project' | 'assignee' | 'assignee_id'>
+export type CreateTask = Omit<Task, 'id' | 'project' | 'assignee' | 'assignee_id' | "status">
